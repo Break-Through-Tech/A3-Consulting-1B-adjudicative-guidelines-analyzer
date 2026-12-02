@@ -1,0 +1,4 @@
+# Added for the RAG layer (precedent retrieval, LLM extraction, demo UI)
+sentence-transformers>=3.0
+openai>=1.40
+streamlit>=1.40

@@ -2,165 +2,165 @@
   "DENIED": [
     {
       "term": "claimed",
-      "coefficient": -4.014916314801551
+      "coefficient": -4.014916314380836
     },
     {
       "term": "stated",
-      "coefficient": -3.9315343284164292
+      "coefficient": -3.9315343288497804
     },
     {
       "term": "claims",
-      "coefficient": -3.6274144036447407
+      "coefficient": -3.627414403316106
     },
     {
       "term": "provided no",
-      "coefficient": -3.275877656113439
+      "coefficient": -3.2758776554901847
     },
     {
       "term": "admitted",
-      "coefficient": -3.2536452175567327
+      "coefficient": -3.253645217777572
     },
     {
       "term": "provide",
-      "coefficient": -3.0158075186333346
+      "coefficient": -3.01580751802673
     },
     {
       "term": "delinquent",
-      "coefficient": -2.816967290899445
+      "coefficient": -2.8169672889985784
     },
     {
       "term": "unpaid",
-      "coefficient": -2.79589892782422
+      "coefficient": -2.7958989274753656
     },
     {
       "term": "unresolved",
-      "coefficient": -2.6999176106058917
+      "coefficient": -2.699917609952041
     },
     {
       "term": "has not",
-      "coefficient": -2.6783192900489237
+      "coefficient": -2.6783192897470496
     },
     {
       "term": "000",
-      "coefficient": -2.6695309291189884
+      "coefficient": -2.66953092864365
     },
     {
       "term": "not",
-      "coefficient": -2.665192931561167
+      "coefficient": -2.6651929300939985
     },
     {
       "term": "not provide",
-      "coefficient": -2.626070300453576
+      "coefficient": -2.6260703002399035
     },
     {
       "term": "or",
-      "coefficient": -2.563474103559351
+      "coefficient": -2.563474102636674
     },
     {
       "term": "said",
-      "coefficient": -2.403422205190576
+      "coefficient": -2.403422204080883
     },
     {
       "term": "item",
-      "coefficient": -2.3824067821482138
+      "coefficient": -2.382406784293016
     },
     {
       "term": "to",
-      "coefficient": -2.326424577217943
+      "coefficient": -2.3264245762173426
     },
     {
       "term": "owes",
-      "coefficient": -2.303503259517714
+      "coefficient": -2.3035032592678326
     },
     {
       "term": "did not",
-      "coefficient": -2.2930455549427777
+      "coefficient": -2.293045554232735
     },
     {
       "term": "evidence",
-      "coefficient": -2.2676143285265438
+      "coefficient": -2.267614328459914
     }
   ],
   "GRANTED": [
     {
       "term": "ae",
-      "coefficient": 4.012503861708598
+      "coefficient": 4.01250386298494
     },
     {
       "term": "credibly",
-      "coefficient": 3.93552679512626
+      "coefficient": 3.935526795576174
     },
     {
       "term": "paid",
-      "coefficient": 3.706402010650306
+      "coefficient": 3.706402009519618
     },
     {
       "term": "the",
-      "coefficient": 3.154693884410559
+      "coefficient": 3.154693871982283
     },
     {
       "term": "and",
-      "coefficient": 3.1076898175086356
+      "coefficient": 3.1076898213839157
     },
     {
       "term": "settled",
-      "coefficient": 2.859509723206294
+      "coefficient": 2.8595097225411577
     },
     {
       "term": "never",
-      "coefficient": 2.7515917203199285
+      "coefficient": 2.751591720593829
     },
     {
       "term": "credibly testified",
-      "coefficient": 2.575740103909589
+      "coefficient": 2.5757401042465657
     },
     {
       "term": "exhibit",
-      "coefficient": 2.5343554283553846
+      "coefficient": 2.5343554232269443
     },
     {
       "term": "full",
-      "coefficient": 2.4882396666591147
+      "coefficient": 2.4882396657291626
     },
     {
       "term": "in full",
-      "coefficient": 2.4457406980667
+      "coefficient": 2.445740696922615
     },
     {
       "term": "resolved",
-      "coefficient": 2.246030890236432
+      "coefficient": 2.2460308892189986
     },
     {
       "term": "has",
-      "coefficient": 2.196529076048319
+      "coefficient": 2.1965290761749054
     },
     {
       "term": "provided documentation",
-      "coefficient": 2.184136720368831
+      "coefficient": 2.1841367209490157
     },
     {
       "term": "that applicant",
-      "coefficient": 2.1070092756125787
+      "coefficient": 2.107009276380978
     },
     {
       "term": "since",
-      "coefficient": 2.072737255192365
+      "coefficient": 2.072737255792998
     },
     {
       "term": "ax",
-      "coefficient": 2.0567360345242345
+      "coefficient": 2.0567360358423037
     },
     {
       "term": "all",
-      "coefficient": 2.019103190502117
+      "coefficient": 2.01910319076482
     },
     {
       "term": "tr at",
-      "coefficient": 1.8750018032289468
+      "coefficient": 1.8750018035187843
     },
     {
       "term": "learned",
-      "coefficient": 1.8592596981626577
+      "coefficient": 1.8592596982126675
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "created_utc": "2026-10-27T21:44:14.888039+00:00",
+    "created_utc": "2026-12-02T08:13:25.081108+00:00",
     "seed": 42,
     "preprocessing_version": "findings-only-v1",
     "target": "Stored source outcome: DENIED vs GRANTED, hearing decisions only",
@@ -33,11 +33,11 @@
     "split_manifest_sha256": "9533f6afbaa4045c5579a45c3c7f02948ad141302010fceac62d165e95fef1c8",
     "split_policy": "First fold of seeded StratifiedGroupKFold(5), then first fold on development with seed+1; approximate 64/16/20. No fold selection by performance.",
     "group_policy": "Connected components of normalized case number, full document hash and factual input hash; remove identical factual inputs and ambiguous duplicate labels.",
-    "python": "3.13.9",
+    "python": "3.11.9",
     "packages": {
       "pandas": "3.0.6",
       "scikit-learn": "1.7.2",
-      "numpy": "2.5.4",
+      "numpy": "2.4.6",
       "joblib": "1.6.0"
     },
     "model_parameters": {
