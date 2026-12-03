@@ -1,0 +1,17 @@
+{
+  "n_cases": 300,
+  "k": 8,
+  "split_alignment": "Verified: all evaluated cases are in the outcome classifier's test set.",
+  "majority_baseline_accuracy": 0.6366666666666667,
+  "knn_accuracy": 0.7266666666666667,
+  "knn_macro_f1": 0.6725065232440492,
+  "classifier_accuracy": 0.8133333333333334,
+  "classifier_macro_f1": 0.8055555555555556,
+  "knn_classifier_agreement": 0.7133333333333334,
+  "mean_fraction_of_neighbors_with_true_outcome": 0.6341666666666667,
+  "guideline_cases_evaluated": 238,
+  "neighbor_guideline_mean_jaccard": 0.825280112044818,
+  "neighbor_guideline_micro_precision": 0.8757225433526011,
+  "neighbor_guideline_micro_recall": 0.8393351800554016,
+  "neighbor_guideline_micro_f1": 0.8571428571428572
+}

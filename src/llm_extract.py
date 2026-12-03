@@ -21,7 +21,7 @@ import re
 import time
 
 DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-DEFAULT_MODEL = "gemini-flash-latest"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MIN_QUOTE_CHARS = 15
 MAX_FACT_CHARS = 14000
 LETTERS = set("ABCDEFGHIJKLM")
@@ -112,8 +112,10 @@ def _call(messages: list[dict]) -> str:
             return reply.choices[0].message.content or ""
         except Exception as exc:  # network / rate limit
             last = exc
-            if "429" in str(exc) or "rate" in str(exc).lower():
-                time.sleep(5 * (attempt + 1))
+            msg = str(exc).lower()
+            if any(s in msg for s in ("429", "500", "502", "503", "504", "rate",
+                                      "overloaded", "unavailable")):
+                time.sleep(4 * (attempt + 1))
                 continue
             break
     raise RuntimeError(f"LLM call failed: {last}")

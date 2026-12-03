@@ -64,10 +64,8 @@ def build_case_table() -> pd.DataFrame:
         ",".join(formal_guidelines(full.at[row_id, "full_text"], int(end)))
         for row_id, end in zip(cases.row_id, cases.facts_end)
     ]
-    if "year" in full.columns:
-        cases["year"] = cases.row_id.map(full["year"]).fillna("").astype(str)
-    else:
-        cases["year"] = ""
+    years = full["date"].astype(str).str.extract(r"((?:19|20)\d{2})")[0].fillna("")
+    cases["year"] = cases.row_id.map(years).fillna("")
     return cases
 
 
