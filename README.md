@@ -1,129 +1,182 @@
-# AI Studio Challenge Project Title
+﻿# A3 Consulting 1B: Adjudicative Guidelines Analyzer
 
-## Outcome classifier baseline
+An educational NLP and LLM research prototype for exploring public Defense Office of Hearings and Appeals (DOHA) security-clearance decisions. Built for A3 Consulting LLC through Break Through Tech AI Studio, Fall 2026.
 
-The runnable outcome-classification baseline is documented in [CLASSIFIER.md](CLASSIFIER.md).
-Activate `.venv` and run `python -m src.train_outcome` from the repository root.
-See [the evaluation report](outputs/classifier/report.md) and
-`notebooks/01_baseline.ipynb` for the grouped split, results, and limitations.
-For local installation and other workflows, see [LOCAL_SETUP.md](LOCAL_SETUP.md).
+The repository combines historical outcome prediction, multi-label guideline classification, similar-case retrieval, and evidence extraction in a command-line analyzer and Streamlit demo. Outputs support human review; they are not clearance determinations or legal advice.
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
+## Our team
 
----
+| Team member | School |
+|---|---|
+| Elesha Adams | Baruch College |
+| Izzy Mbatai | WashU in St. Louis |
+| Johanna Harris | University of Florida |
+| Adhyann Singal | UMass Amherst |
+| Abdul Ahad | University of Southern Mississippi |
 
-### 👥 **Team Members**
+## What is implemented
 
-**Example:**
+- **Outcome classifier:** TF-IDF and Logistic Regression predict the stored `GRANTED` or `DENIED` hearing outcome.
+- **Guideline classifier:** independent Logistic Regression models predict recorded guideline letters A-M, with thresholds selected on validation data where enough examples exist.
+- **Precedent retrieval:** MiniLM embeddings match factual passages against a sampled index of historical hearings and produce weighted outcome votes and guideline support.
+- **Optional LLM extraction:** an OpenAI-compatible provider extracts disqualifiers and mitigators. Quotes are checked against the supplied facts with case, whitespace, and punctuation normalization. Adjudicative Guideline (AG) paragraph references and explanations are not verified.
+- **Demo and utilities:** Streamlit accepts pasted facts or PDF/TXT decisions and exports JSON; separate scripts handle data loading, EDA, PDF extraction, and evaluation.
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Taylor Nguyen    | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+## Quick start
 
----
+Run commands from this repository's root. [Local setup](LOCAL_SETUP.md) records a verified Python 3.13 environment; the lock file captures that environment's exact package versions and may require a compatible platform.
 
-## 🎯 **Project Highlights**
+### 1. Clone the project and data repositories
 
-**Example:**
+```bash
+git clone https://github.com/Break-Through-Tech/A3-Consulting-1B-adjudicative-guidelines-analyzer.git
+git clone https://github.com/TeneikaAskew/doha.git
+cd A3-Consulting-1B-adjudicative-guidelines-analyzer
+```
 
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+The default data layout is:
 
----
+```text
+<parent>/
+  A3-Consulting-1B-adjudicative-guidelines-analyzer/
+  doha/
+    doha_parsed_cases/
+      all_cases_1.parquet
+      all_cases_2.parquet
+```
 
-## 👩🏽‍💻 **Setup and Installation**
+The supplied shards are sufficient; scraping and downloading PDFs are unnecessary. For another location, set `DOHA_RAW_DIR` to the directory containing the shards:
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
+```powershell
+# Windows PowerShell
+$env:DOHA_RAW_DIR = 'C:\path\to\doha_parsed_cases'
+```
 
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+```bash
+# macOS / Linux
+export DOHA_RAW_DIR="/path/to/doha_parsed_cases"
+```
 
----
+### 2. Create an environment
 
-## 🏗️ **Project Overview**
+```bash
+python -m venv .venv
+```
 
-**Describe:**
+Activate it using the command for your shell:
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
 
----
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
 
-## 📊 **Data Exploration**
+Install the core dependencies, then the demo/retrieval dependencies:
 
-**You might consider describing the following (as applicable):**
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-rag.txt
+```
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+For development and notebooks, also install `requirements-dev.txt`. That file does not include the RAG layer's `openai` client, so retain the RAG installation above for the integrated analyzer.
 
-**Potential visualizations to include:**
+### 3. Build local artifacts and launch the demo
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+```bash
+python -m src.data_loader
+python -m src.train_outcome
+python -m src.train_guidelines
+python -m src.rag_index --n-cases 6000
+python -m streamlit run app.py
+```
 
----
+The first embedding run may download `sentence-transformers/all-MiniLM-L6-v2`. The index samples up to 6,000 cases from the outcome pipeline's training/validation groups; its test groups are excluded. Model binaries and the index are generated locally, rather than included in the checkout.
 
-## 🧠 **Model Development**
+The app runs without an LLM API key and skips extraction. To enable extraction, set `LLM_API_KEY` in the launching shell. `LLM_BASE_URL` and `LLM_MODEL` optionally select another OpenAI-compatible endpoint and model. See [the configuration code](src/llm_extract.py) for current defaults and [RAG.md](RAG.md) for the retrieval design. These variables belong to this app; the sibling DOHA reference demo has separate configuration.
 
-**You might consider describing the following (as applicable):**
+Use fictional or redacted inputs. Enabling a remote LLM sends factual text and precedent context to the configured provider. Keep credentials out of Git. Downloaded analysis JSON includes the input facts and retrieved passages.
 
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+## Command-line workflows
 
+Use a UTF-8 factual narrative of at least 200 characters:
 
----
+```bash
+python -m src.predict_outcome --input facts.txt
+python -m src.predict_guidelines --input facts.txt
+python -m src.analyze --input facts.txt --output result.json --no-llm
+```
 
-## 📈 **Results & Key Findings**
+For a full parsed decision, add `--input-kind decision`. Extraction requires a recognized, bounded Findings of Fact section; unsupported documents are rejected rather than analyzed as full text. The CLI reads text files; PDF upload is available in the Streamlit app. Remove `--no-llm` to enable configured LLM extraction.
 
-**You might consider describing the following (as applicable):**
+Run supporting workflows with:
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+```bash
+# Preserve committed EDA reports by writing a separate local copy.
+python eda/run_eda.py --output-dir data/processed/eda-local
 
-**Potential visualizations to include:**
+# Extract the bundled sample PDF and summarize its metadata/text.
+python -m src.pdf_extractor
 
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+# Evaluate retrieval against a sample of held-out outcome test hearings.
+python -m src.eval_retrieval --n 300 --k 8
 
----
+# Run the existing test suite (requires requirements-dev.txt).
+python -m pytest -q
+```
 
-## 🚀 **Next Steps**
+Training and retrieval evaluation write aggregate reports under `outputs/` by default. Review generated changes before committing. Only load trusted local joblib model files.
 
-**You might consider addressing the following (as applicable):**
+## Data and evaluation
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+The committed [EDA overview](outputs/eda/dataset_overview.json) records **33,610 source rows**, with 18 raw fields plus the loader's `row_id` and `source_shard`. This is the measured shard population, distinct from the approximate archive size in the original project brief. See [data/README.md](data/README.md) for the schema and data quirks.
 
----
+Both classifiers use bounded Findings of Fact, filter explicit verdict sentences, and group related case numbers and exact text matches before splitting. Their eligible populations differ, so each classifier has its own approximately 64/16/20 train/validation/test split. TF-IDF is fitted on training text only. The older `data_split.ipynb` uses exploratory row splits and is not the classifier evaluation split.
 
-## 📝 **License**
+The following are saved results from the committed reports, not a new training run:
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
+| Component | Evaluation population | Saved result | Report |
+|---|---|---|---|
+| Outcome classifier | 4,723 held-out hearings | Accuracy 0.8236; macro F1 0.8164; majority accuracy 0.6269 | [Outcome evaluation](outputs/classifier/report.md) |
+| Guideline classifier | 3,837 held-out hearings | Micro F1 0.896; exact set match 0.746; majority micro F1 0.479 | [Guideline evaluation](outputs/guidelines/report.md) |
+| Precedent outcome vote | 300 sampled outcome test hearings, k = 8 | Accuracy 0.727; macro F1 0.673; majority accuracy 0.637 | [Retrieval evaluation](outputs/rag/retrieval_report.md) |
 
-**Example:**
-This project is licensed under the MIT License.
+Retrieval outcome agreement is a proxy, not a manually judged relevance evaluation. Quote matching establishes that a span occurs in the input; it does not establish that the interpretation or AG reference is correct.
 
----
+These experiments predict historical stored labels, which have not been independently verified. Facts were written after adjudication and may retain retrospective signals. Strict filtering excludes many documents, and unknown relationships or near-duplicates may remain. The splits do not establish future-year performance, fairness, or applicability to new clearance applications. Scores are uncalibrated. Rare guideline results are especially uncertain: the guideline test set has no positive A cases and only five positive L cases.
 
-## 📄 **References** (Optional but encouraged)
+## Repository guide
 
-Cite relevant papers, articles, or resources that supported your project.
+| Path | Purpose |
+|---|---|
+| `app.py` | Integrated Streamlit demo |
+| `src/data_loader.py` | Merge source shards and manage the local cache |
+| `src/outcome_data.py`, `src/guideline_data.py` | Input filtering, label extraction, grouping, and splits |
+| `src/train_*.py`, `src/predict_*.py` | Train and run the two classifiers |
+| `src/rag_index.py`, `src/precedents.py` | Build the embedding index and retrieve matching passages |
+| `src/analyze.py`, `src/llm_extract.py` | Combine predictions, retrieval, and optional evidence extraction |
+| `src/pdf_extractor.py`, `src/extraction_summary.py` | Local PDF extraction and summaries |
+| `src/eval_retrieval.py` | Evaluate retrieval-derived predictions |
+| `eda/` | EDA analysis, tables, charts, and report generation |
+| `notebooks/` | Data inspection and outcome baseline walkthrough |
+| `data_split.ipynb`, `feature_extraction.py`, `Prompt_template_EDA_Evaluation.ipynb` | Exploratory splitting, keyword heuristics, and prompt experiments |
+| `tests/` | Existing classifier and retrieval/extraction tests |
+| `outputs/` | Committed reports, metrics, and visualizations |
+| `data/processed/` | Ignored local cache, models, manifests, predictions, and retrieval index |
+| `rag_addon.zip` | Bundled archive; runnable RAG modules are under `src/` |
 
----
+Start with [LOCAL_SETUP.md](LOCAL_SETUP.md) for environment details, [CLASSIFIER.md](CLASSIFIER.md) for outcome modeling, [GUIDELINES.md](GUIDELINES.md) for both classifiers, and [RAG.md](RAG.md) for retrieval and extraction. The [project brief](Challenge-Project-Overview.md) and [fellow onboarding guide](Getting-Started-for-Fellows.md) provide program context; use the commands above for this 1B implementation.
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
+## Remaining research work
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+- Manually audit source labels, factual section boundaries, model errors, and extraction interpretations.
+- Evaluate retrieval relevance and AG references against human-reviewed annotations.
+- Assess temporal generalization, near-duplicates, calibration, and fairness before making broader performance claims.
+- Improve rare-guideline coverage with representative, independently reviewed examples.
+
+## License
+
+No license file is currently included in this repository. Confirm reuse permissions with the project owners; dataset and upstream tooling permissions must be considered separately.
