@@ -118,7 +118,8 @@ def _call(messages: list[dict]) -> str:
                 time.sleep(4 * (attempt + 1))
                 continue
             break
-    raise RuntimeError(f"LLM call failed: {last}")
+    detail = getattr(getattr(last, "response", None), "text", "")[:300]
+    raise RuntimeError(f"LLM call failed: {last} {detail}")
 
 
 def extract(facts: str, predicted_guidelines: list[str], precedents: list[dict]) -> dict:
